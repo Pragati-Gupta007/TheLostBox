@@ -1,8 +1,5 @@
-/* Shared helpers: theme toggle, icons, demo-mode banner */
+/* Shared helpers: theme toggle, icons and local-storage notice. */
 (function () {
-  var C = window.LB_CONFIG || {};
-  var live = !!(C.SUPABASE_URL && C.SUPABASE_KEY);
-
   var btn = document.getElementById("theme-toggle");
   if (btn) {
     btn.addEventListener("click", function () {
@@ -13,13 +10,13 @@
   }
 
   var banner = document.getElementById("mode-banner");
-  if (banner && !live) {
-    banner.textContent = "Demo mode: reports are saved only in this browser. Connect Supabase (see README) to share them with everyone.";
+  if (banner) {
+    banner.textContent = "Local mode: reports are saved only in this browser and are not shared with other devices.";
     banner.hidden = false;
   }
 
   window.LB = {
-    live: live,
+    live: false,
     icon: function (name, size) {
       var ns = "http://www.w3.org/2000/svg";
       var svg = document.createElementNS(ns, "svg");
